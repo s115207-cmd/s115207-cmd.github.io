@@ -2,489 +2,949 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>新細明體好棒棒</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: "新細明體", "PMingLiU", serif;
-      color: #000;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新細明體好棒棒</title>
 
-    html {
-      scroll-behavior: smooth;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "新細明體", "PMingLiU", serif;
+  color: #000;
+}
 
-    body {
-      margin: 0;
-      background: #fff;
-      line-height: 1.9;
-      font-size: 17px;
-    }
+body {
+  margin: 0;
+  background: white;
+  font-size: 17px;
+  line-height: 1.95;
+}
 
-    header {
-      padding: 55px 20px 35px;
-      text-align: center;
-      border-bottom: 1px solid #000;
-    }
+header {
+  text-align: center;
+  padding: 40px 20px;
+  border-bottom: 1px solid black;
+}
 
-    header h1 {
-      font-size: 42px;
-      margin: 0 0 10px;
-    }
+header h1 {
+  font-size: 42px;
+  margin: 0;
+}
 
-    header p {
-      margin: 0;
-    }
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  padding: 15px;
+  border-bottom: 1px solid black;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
 
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
-      padding: 12px;
-      background: #fff;
-      border-bottom: 1px solid #000;
-    }
+nav a {
+  text-decoration: none;
+  cursor: pointer;
+}
 
-    nav a {
-      text-decoration: none;
-    }
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px 22px;
+}
 
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
+.page {
+  display: none;
+}
 
-    section {
-      padding: 35px 0;
-      border-bottom: 1px solid #000;
-      scroll-margin-top: 65px;
-    }
+.page.active {
+  display: block;
+}
 
-    h2 {
-      font-size: 29px;
-      margin-top: 0;
-    }
+h2 {
+  font-size: 29px;
+}
 
-    h3 {
-      font-size: 21px;
-      margin-bottom: 8px;
-    }
+h3 {
+  font-size: 21px;
+}
 
-    .article {
-      margin: 25px 0;
-      padding-left: 18px;
-      border-left: 2px solid #000;
-    }
+.article {
+  margin: 28px 0;
+  padding-left: 18px;
+  border-left: 2px solid black;
+}
 
-    .timeline-item {
-      margin: 22px 0;
-      padding-left: 18px;
-      border-left: 1px solid #000;
-    }
+.timeline {
+  padding-left: 18px;
+  border-left: 1px solid black;
+  margin: 22px 0;
+}
 
-    .quiz-question {
-      margin: 25px 0;
-      padding: 15px;
-      border: 1px solid #000;
-    }
+.note,
+.quiz-question,
+.result-box {
+  border: 1px solid black;
+  padding: 15px 18px;
+  margin: 22px 0;
+}
 
-    .quiz-question label {
-      display: block;
-      margin: 8px 0;
-      cursor: pointer;
-    }
+button {
+  background: white;
+  border: 1px solid black;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
 
-    input[type="radio"] {
-      margin-right: 8px;
-    }
+button:hover {
+  background: #eee;
+}
 
-    button {
-      padding: 10px 22px;
-      margin: 10px 8px 10px 0;
-      background: #fff;
-      border: 1px solid #000;
-      cursor: pointer;
-      font-size: 16px;
-    }
+.quiz-question label {
+  display: block;
+  margin: 7px 0;
+  cursor: pointer;
+}
 
-    button:hover {
-      background: #eee;
-    }
+input[type="text"],
+textarea {
+  width: 100%;
+  max-width: 600px;
+  padding: 9px;
+  border: 1px solid black;
+  font-size: 16px;
+  background: white;
+}
 
-    #result {
-      display: none;
-      margin-top: 30px;
-      padding: 22px;
-      border: 2px solid #000;
-    }
+textarea {
+  min-height: 120px;
+}
 
-    .certificate {
-      margin-top: 25px;
-      padding: 35px 20px;
-      border: 5px double #000;
-      text-align: center;
-    }
+.review-item {
+  border-top: 1px solid black;
+  padding: 12px 0;
+}
 
-    .certificate h3 {
-      font-size: 30px;
-    }
+.certificate {
+  border: 6px double black;
+  padding: 35px 20px;
+  margin: 25px 0;
+  text-align: center;
+}
 
-    .certificate .score {
-      font-size: 26px;
-      font-weight: bold;
-    }
+.certificate h2 {
+  font-size: 32px;
+}
 
-    footer {
-      padding: 25px;
-      text-align: center;
-    }
+.certificate .score {
+  font-size: 27px;
+  font-weight: bold;
+}
 
-    @media print {
-      body * {
-        visibility: hidden;
-      }
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid black;
+}
 
-      #result, #result * {
-        visibility: visible;
-      }
+@media print {
+  body * {
+    visibility: hidden;
+  }
 
-      #result {
-        display: block;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        border: none;
-      }
+  .certificate,
+  .certificate * {
+    visibility: visible;
+  }
 
-      #result button {
-        display: none;
-      }
-    }
-  </style>
+  .certificate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .certificate button {
+    display: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<header id="home">
+<header>
   <h1>新細明體好棒棒</h1>
-  <p>一個獻給新細明體的崇高讚頌網站</p>
+  <p>以白底黑字，向端莊典雅的文字美學致敬</p>
 </header>
 
 <nav>
-  <a href="#home">首頁</a>
-  <a href="#articles">給我讀完</a>
-  <a href="#knowledge">新細明體小百科</a>
-  <a href="#quiz">愛好程度測驗</a>
+  <a onclick="showPage('home')" class="active" id="nav-home">首頁</a>
+  <a onclick="showPage('articles')" id="nav-articles">讚頌文章</a>
+  <a onclick="showPage('knowledge')" id="nav-knowledge">新細明體小百科</a>
+  <a onclick="showPage('quiz')" id="nav-quiz">愛好程度測驗</a>
+  <a onclick="showPage('petition')" id="nav-petition">課堂簡報連署</a>
 </nav>
 
 <main>
 
-  <section id="articles">
-    <h2>第一章：新細明體的偉大</h2>
+<!-- 首頁 -->
+<section id="home" class="page active">
 
-    <div class="article">
-      <h3>一、端莊典雅的文字藝術</h3>
-      <p>
-        新細明體是一款令人敬佩的中文字型。橫細豎粗的筆畫設計，
-        讓每一個字都展現出優雅、端莊與沉穩的氣質。
-        無論是正式文件、報告，還是日常文章，
-        新細明體總能以其獨特的風格，帶來令人安心的閱讀感受。
-      </p>
-    </div>
+<h2>歡迎來到新細明體的美好世界</h2>
 
-    <div class="article">
-      <h3>二、閱讀世界的可靠夥伴</h3>
-      <p>
-        從學生時代的作業到職場上的正式文件，
-        新細明體陪伴許多人度過無數個打字的日子。
-        它不只是字型，更是文字世界中值得信賴的老朋友。
-      </p>
-    </div>
+<p>
+這裡是一個以新細明體為主角的網站。
+請先深呼吸，再欣賞這款字體如何用一橫一豎，
+默默撐起無數份報告、講義、作業與人生中來不及改字型的夜晚。
+</p>
 
-    <div class="article">
-      <h3>三、無可取代的經典美學</h3>
-      <p>
-        字型百百種，但新細明體始終有其獨特地位。
-        它不需要花俏的裝飾，也不需要刻意吸引目光，
-        僅憑著樸實而優雅的筆畫，就足以令人心生敬意。
-      </p>
-    </div>
-  </section>
+<div class="note">
+<strong>本站宗旨：</strong>
+不強迫任何人愛上新細明體，
+但希望大家至少給它一個公平的展示機會。
+字型可以有偏好，審美可以有差異；
+簡報也不該因為用了白底黑字新細明體，
+就先被判處視覺無期徒刑。
+</div>
 
-  <section id="knowledge">
-    <h2>第二章：新細明體小百科</h2>
+<h3>本站內容</h3>
 
-    <h3>一、明體的歷史起源</h3>
-    <p>
-      明體是中文印刷字體的重要類型，其風格與傳統雕版印刷、
-      書籍排版的發展密切相關。明體常見橫畫較細、豎畫較粗，
-      筆畫末端帶有裝飾性的三角形特徵，形成端正而清晰的視覺效果。
-    </p>
+<ul>
+<li>讚頌新細明體的長篇文章</li>
+<li>新細明體的歷史與字型知識</li>
+<li>100 分制愛好程度測驗</li>
+<li>支持課堂簡報使用新細明體的連署</li>
+</ul>
 
-    <h3>二、從印刷走向電腦</h3>
-    <p>
-      隨著個人電腦與桌面出版技術普及，傳統中文字型逐漸數位化。
-      明體字型也因此進入電腦排版、文書處理與作業系統之中，
-      成為許多人熟悉的螢幕文字與文件字體。
-    </p>
+<p>
+請各位一起守護文字的尊嚴，
+讓新細明體不再只是字型選單裡默默等待的那個選項。
+</p>
 
-    <div class="timeline-item">
-      <h3>1980 年代：中文字型數位化發展</h3>
-      <p>
-        電腦排版與中文字型技術持續發展，中文印刷字體逐漸進入數位環境。
-      </p>
-    </div>
+</section>
 
-    <div class="timeline-item">
-      <h3>1987 年：華康電子字型發展</h3>
-      <p>
-        華康科技成立，投入中文數位字型與相關技術的發展，
-        推動中文印刷字體在電腦環境中的應用。
-      </p>
-    </div>
+<!-- 讚頌文章 -->
+<section id="articles" class="page">
 
-    <div class="timeline-item">
-      <h3>1988 年：細明體字型發展</h3>
-      <p>
-        細明體相關字型逐步發展，為後續中文電腦排版與字型應用奠定基礎。
-      </p>
-    </div>
+<h2>讚頌新細明體：一場筆畫端莊、情緒澎湃的長篇致敬</h2>
 
-    <div class="timeline-item">
-      <h3>1990 年代：Windows 中文環境普及</h3>
-      <p>
-        隨著 Windows 中文版本與文書軟體普及，
-        明體字型逐漸成為許多使用者熟悉的文件字體。
-      </p>
-    </div>
+<p>
+接下來不是普通的字型介紹，而是一篇充滿熱情、
+可能比某些課堂報告還長、比某些會議紀錄還有原則的文字禮讚。
+</p>
 
-    <div class="timeline-item">
-      <h3>今日：新細明體持續陪伴使用者</h3>
-      <p>
-        新細明體常見於繁體中文 Windows 環境，
-        也持續出現在各種文件、教材與正式文字排版之中。
-      </p>
-    </div>
+<div class="article">
+<h3>一、它不喧嘩，但它一直都在</h3>
 
-    <h3>三、新細明體有哪些特色？</h3>
-    <ul>
-      <li>橫畫較細、豎畫較粗，呈現明體典型風格。</li>
-      <li>筆畫末端常見三角形裝飾，具有辨識度。</li>
-      <li>整體風格端正、典雅，適合正式文件。</li>
-      <li>在繁體中文電腦使用環境中具有很高的熟悉度。</li>
-    </ul>
+<p>
+新細明體的偉大，首先在於它不需要大聲宣告自己的存在。
+它不像某些字型，一出場就彷彿穿著螢光外套、
+拿著擴音器，在畫面中央大喊：「看我！看我！」
+</p>
 
-    <h3>四、新細明體與細明體一樣嗎？</h3>
-    <p>
-      不完全一樣。「細明體」與「新細明體」是不同的字型名稱，
-      在不同作業系統、字型檔案與軟體環境中可能有不同版本。
-      使用時可以留意字型名稱與實際安裝的字型檔案，
-      不宜只憑外觀就認定兩者完全相同。
-    </p>
+<p>
+新細明體只是安安靜靜地站在那裡，
+橫畫細緻、豎畫沉穩，
+像一位準時到校、作業整齊、
+上課從不把椅子拖出巨響的同學。
+</p>
 
-    <h3>五、如何確認自己使用的是新細明體？</h3>
-    <p>
-      在支援字型選擇的文書軟體中，選取文字後查看字型名稱，
-      確認是否為「新細明體」或「PMingLiU」。
-      若文件要傳送給別人，也要留意對方電腦是否有安裝相同字型，
-      否則可能發生替代字型的情況。
-    </p>
-  </section>
+<p>
+它的存在感不是靠浮誇裝飾堆出來的，
+而是靠長年累積的熟悉感。
+當你打開一份文件，看見那熟悉的字形，
+心裡可能會浮現一種感覺：
+「嗯，這份文件看起來真的準備要開始講正事了。」
+</p>
 
-  <section id="quiz">
-    <h2>第三章：新細明體愛好程度測驗</h2>
-    <p>
-      一共 10 題，每題 10 分，總分 100 分。
-      請誠實作答，看看你是否具備成為新細明體榮譽信徒的資格！
-    </p>
+<p>
+有人可能會說，這樣是不是太平凡？
+但平凡不等於沒有價值。
+白飯平凡，卻是很多餐桌的主角；
+鉛筆平凡，卻寫過無數考卷；
+新細明體也一樣，低調不代表沒有貢獻。
+</p>
 
-    <form id="quizForm">
+<p>
+它只是把舞台留給文字內容，
+自己在旁邊默默把秩序維持好。
+這種精神，值得頒發一張「最佳幕後文字工作者」獎狀。
+</p>
+</div>
 
-      <div class="quiz-question">
-        <h3>第 1 題：新細明體最典型的筆畫特色是什麼？</h3>
-        <label><input type="radio" name="q1" value="0"> A. 全部筆畫一樣粗</label>
-        <label><input type="radio" name="q1" value="10"> B. 橫細豎粗</label>
-        <label><input type="radio" name="q1" value="0"> C. 全部筆畫圓潤</label>
-        <label><input type="radio" name="q1" value="0"> D. 完全沒有裝飾</label>
-      </div>
+<div class="article">
+<h3>二、橫細豎粗：筆畫之間的秩序美學</h3>
 
-      <div class="quiz-question">
-        <h3>第 2 題：新細明體的英文名稱通常是？</h3>
-        <label><input type="radio" name="q2" value="10"> A. PMingLiU</label>
-        <label><input type="radio" name="q2" value="0"> B. Arial</label>
-        <label><input type="radio" name="q2" value="0"> C. Comic Sans</label>
-        <label><input type="radio" name="q2" value="0"> D. Times New Roman</label>
-      </div>
+<p>
+明體常見的橫細豎粗設計，
+讓每個字形成清楚的視覺節奏。
+橫畫像細緻的絲線，豎畫則像穩穩立住的梁柱。
+</p>
 
-      <div class="quiz-question">
-        <h3>第 3 題：明體字型的歷史與什麼發展密切相關？</h3>
-        <label><input type="radio" name="q3" value="0"> A. 電子遊戲</label>
-        <label><input type="radio" name="q3" value="10"> B. 傳統雕版印刷</label>
-        <label><input type="radio" name="q3" value="0"> C. 3D 列印</label>
-        <label><input type="radio" name="q3" value="0"> D. 網路直播</label>
-      </div>
+<p>
+整個字彷彿一棟小小建築：
+橫畫負責優雅，豎畫負責承重，
+點與撇捺則負責讓整體不要看起來像施工中的平面圖。
+</p>
 
-      <div class="quiz-question">
-        <h3>第 4 題：明體筆畫末端常見什麼裝飾？</h3>
-        <label><input type="radio" name="q4" value="0"> A. 星星</label>
-        <label><input type="radio" name="q4" value="0"> B. 圓點</label>
-        <label><input type="radio" name="q4" value="10"> C. 三角形裝飾</label>
-        <label><input type="radio" name="q4" value="0"> D. 愛心</label>
-      </div>
+<p>
+筆畫末端的裝飾性收筆，
+也讓明體具有鮮明的印刷字體氣質。
+這種設計不是隨便畫兩筆就能完成的，
+而是經過字形設計與視覺考量的成果。
+</p>
 
-      <div class="quiz-question">
-        <h3>第 5 題：新細明體常見於哪一種使用情境？</h3>
-        <label><input type="radio" name="q5" value="10"> A. 繁體中文文件與排版</label>
-        <label><input type="radio" name="q5" value="0"> B. 只能用來製作動畫</label>
-        <label><input type="radio" name="q5" value="0"> C. 只能用來寫程式</label>
-        <label><input type="radio" name="q5" value="0"> D. 只能用來畫圖</label>
-      </div>
+<p>
+如果你盯著某個字看太久，
+可能會開始思考：「這一撇到底為什麼這麼有精神？」
+恭喜，你已經進入深度欣賞模式。
+</p>
+</div>
 
-      <div class="quiz-question">
-        <h3>第 6 題：以下哪個說法比較正確？</h3>
-        <label><input type="radio" name="q6" value="10"> A. 細明體與新細明體是不同的字型名稱</label>
-        <label><input type="radio" name="q6" value="0"> B. 兩者在所有環境中都完全相同</label>
-        <label><input type="radio" name="q6" value="0"> C. 新細明體是英文字型</label>
-        <label><input type="radio" name="q6" value="0"> D. 細明體只能在手機使用</label>
-      </div>
+<div class="article">
+<h3>三、白底黑字：簡單到讓人無法推卸責任</h3>
 
-      <div class="quiz-question">
-        <h3>第 7 題：1987 年成立、投入中文數位字型發展的公司是？</h3>
-        <label><input type="radio" name="q7" value="0"> A. 任天堂</label>
-        <label><input type="radio" name="q7" value="10"> B. 華康科技</label>
-        <label><input type="radio" name="q7" value="0"> C. 索尼</label>
-        <label><input type="radio" name="q7" value="0"> D. 樂高</label>
-      </div>
+<p>
+白底黑字的優點之一，就是資訊清楚。
+沒有漸層、沒有陰影、沒有三種互相打架的背景圖，
+也沒有一張看起來像被壓縮過七次的裝飾照片。
+</p>
 
-      <div class="quiz-question">
-        <h3>第 8 題：如果文件在別人的電腦上顯示字型不同，可能是因為？</h3>
-        <label><input type="radio" name="q8" value="0"> A. 電腦螢幕太大</label>
-        <label><input type="radio" name="q8" value="0"> B. 滑鼠不夠靈敏</label>
-        <label><input type="radio" name="q8" value="10"> C. 對方沒有安裝相同字型</label>
-        <label><input type="radio" name="q8" value="0"> D. 鍵盤顏色不同</label>
-      </div>
+<p>
+當畫面只剩下白色背景與黑色文字，
+觀眾就能把注意力放在內容本身。
+這不是說所有簡報都只能白底黑字，
+而是這樣的設計也應該被公平看待。
+</p>
 
-      <div class="quiz-question">
-        <h3>第 9 題：新細明體的整體風格通常給人什麼感覺？</h3>
-        <label><input type="radio" name="q9" value="10"> A. 端正、典雅</label>
-        <label><input type="radio" name="q9" value="0"> B. 混亂、潦草</label>
-        <label><input type="radio" name="q9" value="0"> C. 僅適合卡通</label>
-        <label><input type="radio" name="q9" value="0"> D. 完全無法閱讀</label>
-      </div>
+<p>
+簡報的活潑程度，難道只能靠背景色決定嗎？
+內容有趣、邏輯清楚、講者有精神，也很重要啊！
+難道每張投影片都一定要像跨年煙火一樣閃亮，
+才能證明製作者有認真做報告嗎？
+</p>
+</div>
 
-      <div class="quiz-question">
-        <h3>第 10 題：面對新細明體，你應該抱持什麼態度？</h3>
-        <label><input type="radio" name="q10" value="0"> A. 完全忽視它</label>
-        <label><input type="radio" name="q10" value="0"> B. 隨便批評它</label>
-        <label><input type="radio" name="q10" value="10"> C. 欣賞它的設計與歷史</label>
-        <label><input type="radio" name="q10" value="0"> D. 假裝沒有看見它</label>
-      </div>
+<div class="article">
+<h3>四、它陪伴過多少份作業，可能連它自己都算不清</h3>
 
-      <button type="button" onclick="calculateScore()">提交測驗</button>
-      <button type="reset" onclick="resetResult()">重新作答</button>
+<p>
+從報告封面到課堂講義，
+從心得文章到正式公文，
+明體字型在繁體中文文件環境中長期扮演重要角色。
+</p>
 
-    </form>
+<p>
+它可能出現在你第一次學會使用文書軟體的時候，
+也可能出現在你熬夜趕報告、
+突然發現頁數超標、開始調整行距的那個凌晨。
+</p>
 
-    <div id="result" aria-live="polite"></div>
-  </section>
+<p>
+它看過太多學生的努力：
+有人用它寫出人生第一份報告，
+有人用它完成畢業專題，
+也有人用它打出「老師您好，附件是我的作業」之後，
+才發現附件根本沒有附上。
+</p>
+
+<p>
+新細明體沒有責怪你，
+它只是靜靜地呈現那句令人尷尬的文字。
+這份沉默，堪稱字型界的情緒管理典範。
+</p>
+</div>
+
+<div class="article">
+<h3>五、結語：請讓字型回到選擇，而不是戰爭</h3>
+
+<p>
+我們讚頌新細明體，
+不是要宣布其他字型全部退場，
+而是希望學生能根據內容與設計目的選擇字型。
+</p>
+
+<p>
+只要字級清楚、對比足夠、排版整齊，
+白底黑字新細明體就值得擁有被公平評價的機會。
+畢竟，簡報的目標是傳達想法，
+不是參加「誰的背景最炫」選美大賽。
+</p>
+
+<p>
+新細明體不一定適合每一個場合，
+但它值得每一個場合給它一次公平的機會。
+願你今天打開文件時，心中有字，眼中有光，
+字型選單裡有新細明體。
+</p>
+</div>
+
+</section>
+
+<!-- 小百科 -->
+<section id="knowledge" class="page">
+
+<h2>新細明體小百科：從印刷傳統到數位文件的長篇旅程</h2>
+
+<h3>一、什麼是明體？</h3>
+
+<p>
+明體是中文印刷字體的重要類型之一。
+常見特徵包括橫畫較細、豎畫較粗，
+部分筆畫末端帶有裝飾性的三角形收筆。
+</p>
+
+<p>
+它的風格與傳統中文印刷歷史有關。
+但今日電腦中的明體字型，
+並不是把古代刻本直接掃描後塞進電腦，
+而是經過現代字形設計、字碼編排與數位製作。
+</p>
+
+<p>
+換句話說，明體不是一位穿越時空、
+拿著木刻版突然出現在你筆電裡的古人。
+它是有歷史淵源，也有現代設計流程的字型類別。
+</p>
+
+<h3>二、從雕版印刷到現代排版</h3>
+
+<div class="timeline">
+<h3>早期印刷傳統</h3>
+<p>
+中文印刷長期依賴雕版與活字等技術。
+為了讓文字在印刷品上清楚呈現，
+字形逐漸形成較適合印刷的規律。
+明體風格在長期的印刷實踐中逐漸成熟。
+</p>
+</div>
+
+<div class="timeline">
+<h3>近代鉛字與出版產業</h3>
+<p>
+隨著印刷技術演進，
+字體設計必須兼顧閱讀性、印刷品質與大量排版需求。
+字形不只是美術作品，也是一套需要一致、
+可重複使用的視覺系統。
+每個字都得有自己的樣子，
+又必須和其他字站在一起不吵架。
+</p>
+</div>
+
+<div class="timeline">
+<h3>個人電腦與數位字型時代</h3>
+<p>
+個人電腦普及後，中文字型逐漸進入數位排版與文書處理環境。
+字型不再只存在於印刷廠，也成為一般使用者可以選擇的工具。
+從這時起，字型選單成為許多學生與上班族的日常風景。
+</p>
+</div>
+
+<div class="timeline">
+<h3>繁體中文 Windows 與新細明體</h3>
+<p>
+新細明體常見英文名稱為 PMingLiU，
+成為不少繁體中文 Windows 使用者熟悉的字型。
+不同系統版本與字型檔案可能帶來字形或字元支援差異，
+談到具體版本與年代時，應以官方文件及字型檔案資訊為準。
+</p>
+</div>
+
+<div class="timeline">
+<h3>今日：多裝置、多字型的環境</h3>
+<p>
+現在的文件可能在桌上型電腦、筆電、平板與手機之間流動。
+字型是否安裝、軟體如何替代字型，
+都可能影響顯示結果。
+這也是為什麼你在自己電腦上排得漂漂亮亮，
+傳給同學後卻突然換了一張臉。
+</p>
+</div>
+
+<h3>三、新細明體的視覺特色</h3>
+
+<p>
+新細明體承襲明體常見的筆畫對比與收筆特徵。
+橫畫與豎畫粗細不同，使字形在視覺上具有節奏；
+字面結構則在方正與細節之間取得平衡。
+</p>
+
+<p>
+它適合呈現較長的繁體中文段落，
+也常被用於正式文件與傳統風格的排版。
+不過，任何字型都需要搭配合適的字級、行距與版面寬度。
+若把字縮到像螞蟻開會，
+再優秀的字型也只能無奈地說：「我盡力了。」
+</p>
+
+<h3>四、新細明體與細明體一樣嗎？</h3>
+
+<p>
+不完全一樣。
+「細明體」與「新細明體」是不同的字型名稱，
+不應在沒有確認的情況下視為完全相同。
+不同系統可能提供不同字型家族、版本或相容名稱。
+</p>
+
+<p>
+PMingLiU 通常指向繁體中文新細明體，
+MingLiU 則常見於細明體相關命名。
+實際使用時，請查看字型清單、檔案資訊與軟體顯示名稱。
+</p>
+
+<h3>五、簡報使用新細明體的實用建議</h3>
+
+<ul>
+<li>標題可適度放大，讓投影環境中的觀眾看得清楚。</li>
+<li>內文避免過小字級，並保持足夠行距。</li>
+<li>使用黑字搭配白底時，確認投影亮度與對比足夠。</li>
+<li>每頁文字不要過量，重點可透過層級與留白呈現。</li>
+<li>若要跨電腦播放，先確認對方是否安裝相同字型。</li>
+</ul>
+
+<h3>六、常見迷思小問答</h3>
+
+<p><strong>問：新細明體一定比其他字型好嗎？</strong><br>
+答：沒有任何字型能在所有情境中勝出。新細明體有它的特色，其他字型也有各自優勢。</p>
+
+<p><strong>問：白底黑字是不是很無聊？</strong><br>
+答：不一定。清楚的資訊層級、良好的排版與有趣的內容，都能讓簡報有吸引力。</p>
+
+<p><strong>問：為什麼別人的電腦顯示不一樣？</strong><br>
+答：可能是對方沒有安裝相同字型，或使用的軟體與字型版本不同。</p>
+
+<p><strong>問：使用新細明體就代表很復古嗎？</strong><br>
+答：不必然。字型氣質也會受到版面、字級、內容與搭配方式影響。</p>
+
+<div class="note">
+<strong>小百科結語：</strong>
+理解字型的歷史與設計，才能更有意識地選擇字型。
+新細明體值得被認識，也值得被合理使用；
+但最重要的是，請不要把字型選擇變成互相攻擊的理由。
+字可以有稜角，人不必有。
+</div>
+
+</section>
+
+<!-- 測驗 -->
+<section id="quiz" class="page">
+
+<h2>新細明體愛好程度測驗</h2>
+
+<p>
+共 10 題，每題 10 分，滿分 100 分。
+答題時請慎重，這是你與字型之間的靈魂對話。
+</p>
+
+<form id="quizForm">
+<div id="questions"></div>
+<button type="button" onclick="gradeQuiz()">提交答案</button>
+<button type="reset" onclick="resetQuiz()">重新作答</button>
+</form>
+
+<div id="result" class="result-box" hidden></div>
+
+</section>
+
+<!-- 連署 -->
+<section id="petition" class="page">
+
+<h2>連署支持：讓課堂簡報可以使用白底黑字新細明體</h2>
+
+<p>
+我們希望學校與授課教師，在沒有違反課程明確規範、
+且簡報可讀性良好的前提下，
+允許學生使用白底黑字新細明體製作課堂簡報。
+</p>
+
+<h3>連署動機</h3>
+
+<p>
+部分學生在製作課堂作業與簡報時，
+曾遇到老師不允許使用黑字新細明體的情況。
+有人認為這樣的字型不夠活潑、不夠現代，
+或不符合簡報美感。
+</p>
+
+<p>
+然而，我們認為字型選擇應該回到內容、
+閱讀性、排版與呈現目的來討論，
+而不是單憑個人對某款字型的喜好就全面禁止。
+</p>
+
+<p>
+白底黑字具有清楚的明暗對比，
+新細明體也有端正、典雅且熟悉的視覺風格。
+只要學生妥善安排字級、行距、段落與版面，
+這樣的簡報同樣可以清楚、有條理。
+</p>
+
+<p>
+我們理解教師可能基於投影效果、視覺層級或課程要求提出規範。
+因此，本連署不是要求教師放棄設計原則，
+而是希望規範能保留合理彈性。
+</p>
+
+<h3>我們希望學校支持的原則</h3>
+
+<ul>
+<li>不因字型名稱而直接否定學生的簡報品質。</li>
+<li>允許學生在可讀性良好的前提下使用新細明體。</li>
+<li>評分重點應包含內容正確性、組織與表達。</li>
+<li>若課程有特殊字型規範，請事先說明原因。</li>
+<li>尊重學生以不同字型呈現內容的合理選擇。</li>
+</ul>
+
+<h3>連署表單</h3>
+
+<p>
+填寫以下資料可在本頁顯示連署預覽。
+目前是展示版本，資料不會傳送至學校或伺服器。
+</p>
+
+<form id="petitionForm">
+
+<p>
+<label>姓名或暱稱（必填）</label><br>
+<input type="text" id="signName" required>
+</p>
+
+<p>
+<label>身分（選填）</label><br>
+<input type="text" id="signRole" placeholder="例如：學生、教師、家長">
+</p>
+
+<p>
+<label>連署留言（選填）</label><br>
+<textarea id="signMessage" placeholder="我支持課堂簡報保留合理的字型選擇自由，因為……"></textarea>
+</p>
+
+<p>
+<label>
+<input type="checkbox" id="agree" required>
+我了解這是展示用連署預覽。
+</label>
+</p>
+
+<button type="submit">產生連署預覽</button>
+
+</form>
+
+<div id="petitionResult" class="result-box" hidden></div>
+
+</section>
 
 </main>
 
 <footer>
-  <p>新細明體萬歲！願每一個文字都有新細明體的陪伴。</p>
+新細明體好棒棒｜白底黑字，字字有理
 </footer>
 
 <script>
-  function calculateScore() {
-    const form = document.getElementById("quizForm");
-    const result = document.getElementById("result");
 
-    let score = 0;
+// 導覽列切換頁面
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-    for (let i = 1; i <= 10; i++) {
-      const answer = form.querySelector(
-        'input[name="q' + i + '"]:checked'
-      );
+  document.querySelectorAll("nav a").forEach(link => {
+    link.classList.remove("active");
+  });
 
-      if (!answer) {
-        alert("請完成全部 10 題，尊重新細明體！");
-        return;
-      }
+  document.getElementById(pageId).classList.add("active");
+  document.getElementById("nav-" + pageId).classList.add("active");
 
-      score += Number(answer.value);
-    }
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
 
-    let title = "";
-    let message = "";
-    let certificate = "";
 
-    if (score < 30) {
-      title = "新細明體知識荒漠";
-      message = "如此低分，實在令人痛心！請立即重新研讀小百科，深刻反省自己對新細明體的認識。";
-    } else if (score < 50) {
-      title = "新細明體門外漢";
-      message = "你似乎還站在新細明體的大門之外。請多加努力，別讓新細明體的光芒從你身邊溜走！";
-    } else if (score < 70) {
-      title = "普通新細明體愛好者";
-      message = "你已經有一些基本認識，但仍有進步空間。繼續學習，朝更高境界邁進吧！";
-    } else if (score < 90) {
-      title = "忠實新細明體信徒";
-      message = "恭喜！你已經具備相當程度的知識，是新細明體世界值得信賴的一員！";
-    } else if (score < 100) {
-      title = "新細明體榮譽菁英";
-      message = "太優秀了！你已經展現出卓越的知識與熱忱，特頒榮譽證書以資表揚。";
-      certificate = makeCertificate(score, title);
-    } else {
-      title = "新細明體最高榮譽大師";
-      message = "不可思議的滿分！你已經抵達新細明體知識的巔峰，堪稱新細明體界的傳奇！";
-      certificate = makeCertificate(score, title);
-    }
+// 測驗題目
+const questions = [
+{
+q: "新細明體常見的英文名稱是？",
+a: ["PMingLiU", "Arial", "Comic Sans MS", "Courier New"],
+correct: 0,
+explain: "PMingLiU 是新細明體常見的英文名稱。其他選項是不同字型。"
+},
+{
+q: "明體常見的筆畫特色是？",
+a: ["橫粗豎細", "橫細豎粗", "所有筆畫完全等粗", "筆畫都呈波浪形"],
+correct: 1,
+explain: "明體常見橫細豎粗的筆畫對比。"
+},
+{
+q: "明體風格的歷史發展與哪一項關係密切？",
+a: ["傳統印刷", "太空船製造", "電競直播", "3D動畫特效"],
+correct: 0,
+explain: "明體與傳統中文印刷發展有密切關係。"
+},
+{
+q: "新細明體與細明體的關係，哪個說法較恰當？",
+a: [
+"名稱不同，不能未經確認就視為完全相同",
+"任何系統裡都百分之百相同",
+"其中一個是英文字型",
+"兩者都只能在手機使用"
+],
+correct: 0,
+explain: "兩者是不同字型名稱，版本與環境也可能不同。"
+},
+{
+q: "若文件在另一台電腦上字型跑掉，可能原因是？",
+a: [
+"對方沒有安裝相同字型",
+"滑鼠墊太厚",
+"螢幕品牌不同就一定如此",
+"鍵盤少了一顆鍵"
+],
+correct: 0,
+explain: "缺少相同字型時，軟體可能以其他字型替代。"
+},
+{
+q: "白底黑字簡報的主要優點之一是？",
+a: [
+"對比清楚、資訊容易閱讀",
+"保證老師一定給滿分",
+"不需要整理內容",
+"可以省略所有標點"
+],
+correct: 0,
+explain: "白底黑字可以提供清楚對比，但仍需注意字級與排版。"
+},
+{
+q: "以下哪項是明體常見的設計特徵？",
+a: [
+"筆畫末端可能有裝飾性收筆",
+"每個字都加上陰影",
+"字體必須斜體",
+"每個字都要有外框"
+],
+correct: 0,
+explain: "明體常見裝飾性收筆，是其視覺特色之一。"
+},
+{
+q: "做課堂簡報時，選擇字型最合理的原則是？",
+a: [
+"依內容、可讀性與版面需求選擇",
+"只要顏色越多越好",
+"一定要使用同學最多人用的字型",
+"字型名稱越長越專業"
+],
+correct: 0,
+explain: "字型應依內容與可讀性選擇，並考慮投影效果。"
+},
+{
+q: "新細明體常見於哪種文件環境？",
+a: [
+"繁體中文文件與排版",
+"只能用於遊戲字幕",
+"只能用於英文程式碼",
+"只能用於海報標語"
+],
+correct: 0,
+explain: "新細明體在繁體中文文件環境中相當常見。"
+},
+{
+q: "欣賞新細明體最好的態度是？",
+a: [
+"理解它的特色，也尊重其他字型",
+"宣稱所有其他字型都應該消失",
+"不看內容只看字型",
+"看到不同字型就立刻生氣"
+],
+correct: 0,
+explain: "欣賞一款字型不必貶低其他字型。"
+}
+];
 
-    result.innerHTML = `
-      <h2>測驗結果</h2>
-      <h3>${score} / 100 分</h3>
-      <h3>${title}</h3>
-      <p>${message}</p>
-      ${certificate}
+
+// 自動產生題目
+const questionArea = document.getElementById("questions");
+
+questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "quiz-question";
+
+  div.innerHTML = `<h3>第 ${i + 1} 題：${q.q}</h3>`;
+
+  q.a.forEach((option, j) => {
+    div.innerHTML += `
+      <label>
+        <input type="radio" name="q${i}" value="${j}">
+        ${String.fromCharCode(65 + j)}. ${option}
+      </label>
     `;
+  });
 
-    result.style.display = "block";
-    result.scrollIntoView({ behavior: "smooth" });
-  }
+  questionArea.appendChild(div);
+});
 
-  function makeCertificate(score, title) {
-    return `
-      <div class="certificate">
-        <h3>榮譽證書</h3>
-        <p>新細明體愛好程度測驗</p>
-        <p>茲證明受測者已展現優異的新細明體知識與熱忱。</p>
-        <p class="score">${score} 分</p>
-        <h3>${title}</h3>
-        <p>特頒此證，以資嘉許。</p>
-        <p>新細明體好棒棒網站 敬頒</p>
-        <p>${new Date().toLocaleDateString("zh-TW")}</p>
-        <button onclick="window.print()">列印榮譽證書</button>
+
+// 計算測驗成績
+function gradeQuiz() {
+
+  let score = 0;
+  let review = "";
+
+  for (let i = 0; i < questions.length; i++) {
+
+    const selected = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+
+    if (!selected) {
+      alert(`請完成第 ${i + 1} 題！`);
+      return;
+    }
+
+    const answer = Number(selected.value);
+    const q = questions[i];
+    const correct = answer === q.correct;
+
+    if (correct) score += 10;
+
+    review += `
+      <div class="review-item">
+        <h3>第 ${i + 1} 題：${correct ? "答對！" : "答錯了！"}</h3>
+
+        <p>你的答案：${q.a[answer]}</p>
+
+        <p>正確答案：${q.a[q.correct]}</p>
+
+        <p><strong>題解：</strong>${q.explain}</p>
+
+        ${correct ? "" : `
+          <p><strong>友情譴責：</strong>
+          這題的線索已經很明顯了，卻仍然失手。
+          請回頭複習小百科，不要讓新細明體在字型選單裡孤單等待你的理解。</p>
+        `}
       </div>
     `;
   }
 
-  function resetResult() {
-    const result = document.getElementById("result");
-    result.style.display = "none";
-    result.innerHTML = "";
+  let title = "";
+  let message = "";
+  let certificate = "";
+
+  if (score < 30) {
+    title = "字型荒漠迷航者";
+    message = "這個分數讓新細明體默默把自己縮小了兩個字級。請立即複習，並反省你是否真的有看題目。";
+  } else if (score < 50) {
+    title = "新細明體見習生";
+    message = "你已經踏進門口，但還在找鞋櫃。請繼續努力！";
+  } else if (score < 70) {
+    title = "初階明體觀察家";
+    message = "有基本概念，但仍有不少地方需要加強。再讀一次小百科吧！";
+  } else if (score < 90) {
+    title = "新細明體忠實支持者";
+    message = "表現不錯！你已經懂得欣賞它的特色。";
+  } else if (score < 100) {
+    title = "新細明體榮譽菁英";
+    message = "恭喜！你已達到頒發榮譽證書的門檻！";
+  } else {
+    title = "新細明體至尊大師";
+    message = "滿分！字型選單向你行注目禮，排版軟體也想替你鼓掌！";
   }
+
+  if (score >= 90) {
+    certificate = `
+      <div class="certificate">
+        <h2>新細明體榮譽證書</h2>
+
+        <p>茲證明本測驗受測者通過新細明體知識與美學考驗，</p>
+
+        <p>並展現對白底黑字、端莊筆畫及合理排版之高度理解。</p>
+
+        <p class="score">${score} / 100 分</p>
+
+        <h2>${title}</h2>
+
+        <p>特頒此證，以資嘉許。</p>
+
+        <p>頒發單位：新細明體好棒棒榮譽評議會</p>
+
+        <p>備註：本證書雖無法折抵學分，但可以折抵一點點自信不足。</p>
+
+        <button onclick="window.print()">列印證書</button>
+      </div>
+    `;
+  }
+
+  const result = document.getElementById("result");
+
+  result.innerHTML = `
+    <h2>你的成績：${score} / 100</h2>
+    <h3>${title}</h3>
+    <p>${message}</p>
+
+    <h2>逐題檢討</h2>
+
+    <p>以下列出每題作答結果、正確答案與題解。
+    答錯的題目另附專屬譴責，請勿跳過檢討直接領取心理安慰。</p>
+
+    ${review}
+
+    ${certificate}
+  `;
+
+  result.hidden = false;
+  result.scrollIntoView({behavior: "smooth"});
+}
+
+
+function resetQuiz() {
+  document.getElementById("result").hidden = true;
+}
+
+
+// 連署表單
+document.getElementById("petitionForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("signName").value.trim();
+  const role = document.getElementById("signRole").value.trim();
+  const message = document.getElementById("signMessage").value.trim();
+
+  const safe = text => text.replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+
+  const result = document.getElementById("petitionResult");
+
+  result.innerHTML = `
+    <h3>連署預覽</h3>
+
+    <p><strong>連署人：</strong>${safe(name)}</p>
+
+    <p><strong>身分：</strong>${safe(role || "未填寫")}</p>
+
+    <p><strong>支持理由：</strong>
+    ${safe(message || "支持課堂簡報在可讀性良好的前提下，保留白底黑字新細明體的使用選擇。")}
+    </p>
+
+    <p>感謝參與！願每一款字型都能獲得公平上場的機會。</p>
+  `;
+
+  result.hidden = false;
+  result.scrollIntoView({behavior: "smooth"});
+});
+
 </script>
 
 </body>
